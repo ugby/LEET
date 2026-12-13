@@ -1,0 +1,66 @@
+﻿LEET - recortador de clips
+==========================
+
+La forma más fácil: abre «Instalar LEET.exe» (un solo archivo) y pulsa Instalar.
+Ahí puedes elegir LEET Player como reproductor predeterminado de videos.
+
+LEET Player: reproductor liviano (fluido hasta 4K / 120 FPS). Espacio = play/pausa, ← → = 10 s, ↑ ↓ = volumen,
+M = silencio, F o doble clic = pantalla completa, botón «Editar en LEET» para recortar el clip.
+
+Cómo instalarlo desde el .zip
+1. Descomprime el .zip completo (clic derecho > Extraer todo). No lo abras desde dentro del zip.
+2. Abre LEET.exe. Te pregunta si quieres instalarlo: pulsa «Sí».
+3. Listo: ya puedes abrirlo desde el menú Inicio escribiendo «LEET». La carpeta descomprimida la puedes borrar.
+   (Si pulsas «No», se abre igual pero sin instalar.)
+4. La primera vez Windows puede mostrar "Windows protegió tu PC": pulsa "Más información" > "Ejecutar de todas formas".
+   Sale porque la app no está firmada, no porque tenga nada raro.
+
+Los videos siguen abriéndose con el reproductor de Windows (con su miniatura normal). LEET aparece en «Abrir con»:
+clic derecho en un video > Abrir con > LEET (para editarlo) o LEET Player (para verlo).
+
+Se instala solo para tu usuario (no pide administrador). Para desinstalarlo: Configuración > Aplicaciones > LEET > Desinstalar.
+También puedes arrastrar un video encima de LEET.exe para abrirlo directamente.
+
+Qué hace
+- Recortar (con audio): copia el video y el audio sin recodificar, así que la calidad queda idéntica.
+- Recortar sin audio: lo mismo, pero sin pistas de audio.
+- Solo audio con pantalla negra: deja el audio original y pone la imagen en negro.
+- Poner audio: cambia el sonido del clip por otro audio (o lo mezcla con el original). Aparece la pista AUDIO debajo del video:
+  arrástrala para adelantar o atrasar el audio, recórtalo desde los bordes y cambia su volumen.
+- Corte exacto al fotograma (opcional): recodifica en calidad muy alta para cortar justo donde marcaste.
+
+- Velocidad (en el panel Recorte): 0,25× y 0,5× = cámara lenta, 1,5× y 2× = más rápido. Se aplica al tramo A–B:
+  al reproducir ya se ve en cámara lenta dentro de A–B (cartel naranja arriba a la izquierda) y se guarda así al exportar.
+  El sonido también se estira o acelera, sin cambiar de tono. Con clips a 120 FPS la cámara lenta queda muy fluida.
+- Cortar y armar el video (dos pistas):
+  1. Abre un clip, marca A–B y pulsa «Cortar clip» (botón verde al lado de B, o la tecla C). El clip desaparece y
+     queda solo esa parte, en la pista de ABAJO. Lo mismo cada vez que cortas.
+  2. Para cortar otro clip (u otra parte del mismo), ábrelo con el botón de al lado de «Cortar clip».
+  3. Arrastra los cortes de abajo hacia la pista de ARRIBA y suéltalos donde quieras: ese es tu video.
+     Arriba los reordenas arrastrando; si arrastras uno hacia abajo (o clic derecho) vuelve abajo.
+     Clic en un corte para ir a él. Clic derecho en un corte de abajo lo borra. El tacho borra todos.
+  4. Play reproduce el video de arriba, corte por corte; la línea de tiempo y el reloj cuentan todo el video armado
+     (de 0 a la suma de los cortes), y al tocarla vas a ese punto aunque sea de otro clip. Exportar guarda lo de arriba, cortando exacto
+     (si arriba no hay nada, exporta los cortes de abajo en orden; sin cortes, exporta solo el A–B).
+- Voz (botón del micrófono, a la izquierda de la línea de tiempo): pon el video donde quieras, pulsa Grabar y habla mientras se reproduce.
+  En el panel puedes mover la grabación, acortarla desde los bordes, cambiar su volumen o borrarla. Se mezcla al exportar.
+- Dibujo (botón del lápiz, a la derecha de la línea de tiempo): dibuja con el mouse sobre el video. El bloque amarillo del panel marca cuándo se ve; arrástralo o estíralo desde los bordes. Herramientas: lápiz, goma y T (texto); colores, grosor y deshacer. Se pega en el video al exportar.
+  Texto: elige la T en el panel y toca el video para escribir (Enter para terminar). Usa el color y el grosor elegidos.
+  Arrastra un texto para moverlo, doble clic para editarlo y clic derecho para borrarlo.
+
+- Convertir a MP3 (botón «MP3» arriba): videos, audios o links (YouTube y otros) a MP3 de 128 a 320 kbps.
+  Para links se usa yt-dlp, que LEET descarga la primera vez (con permiso). Baja solo contenido tuyo o que puedas usar.
+
+Atajos: Espacio = play/pausa, I / O = marcar A / B, C = cortar clip, tocar la línea naranja = mover A o B (o arrastrar todo el recorte), R = grabar voz, D = dibujo, flechas = 1 s (con Shift, 5 s).
+
+Formatos: abre cualquier grabación que entienda FFmpeg (MP4, MKV, MOV, WEBM; H.264, HEVC, AV1, VP9…),
+fluida hasta 1080p a 120 FPS. La imagen y el sonido los reproduce LEET (no depende del reproductor de Windows).
+
+Los archivos exportados se guardan en la misma carpeta que el clip original. El original no se toca.
+
+Requisitos: Windows 10 u 11. No hace falta instalar nada.
+
+Contenido de la carpeta
+- LEET.exe, LEET.ps1, LeetNative.dll, leet.png, leet_wide.png: la app (tienen que estar juntos).
+- ffmpeg.exe: FFmpeg 9.1 (compilación de gyan.dev), bajo licencia GPL v3. Ver FFmpeg-LICENSE.txt.
+  Código fuente de FFmpeg: https://ffmpeg.org/download.html

@@ -1,0 +1,20 @@
+# Salida de build.ps1
+dist/
+*.pkg
+
+# Binarios (se generan con build.ps1 o se bajan aparte)
+*.exe
+*.dll
+*.zip
+
+# Videos y audios de prueba
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.mp3
+*.wav
+
+# Windows
+Thumbs.db
+desktop.ini
